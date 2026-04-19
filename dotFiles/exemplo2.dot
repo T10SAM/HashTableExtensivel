@@ -1,0 +1,12 @@
+digraph HashTableExtensivel {
+    rankdir=LR;
+    node [shape=record, fontname="Courier New"];
+
+    diretorio [style=filled, fillcolor=lightblue, label="{Diretorario | PG = 1 | {<d0> 0 | <d1> 1}}"];
+
+    bucket_94358234193984 [style=filled, fillcolor=lightyellow, label="{PL = 1 | {[ vazio ] | [ vazio ]}}"];
+    bucket_94358234194048 [style=filled, fillcolor=lightyellow, label="{PL = 1 | {[ vazio ] | chave:1 val:50}}"];
+
+    diretorio:d0 -> bucket_94358234193984;
+    diretorio:d1 -> bucket_94358234194048;
+}

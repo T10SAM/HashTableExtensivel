@@ -1,67 +1,83 @@
 #include <iostream>
+#include <string>
 #include "Hash.hpp"
 
 using namespace std;
 
 int main() {
-    // Bucket pequeno para forçar splits rapidamente
     HashTableExtensivel ht(2);
+    int opcao;
+    int contadorVisualizacao = 1;
 
-    cout << "=== INSERCAO ===\n";
+    do {
+        cout << "\n======================================\n";
+        cout << "    HASH TABLE EXTENSIVEL - MENU\n";
+        cout << "======================================\n";
+        cout << "1. Inserir elemento\n";
+        cout << "2. Remover elemento\n";
+        cout << "3. Buscar elemento\n";
+        cout << "4. Exibir estrutura (terminal)\n";
+        cout << "5. Gerar visualizacao (DOT + SVG)\n";
+        cout << "6. Sair\n";
+        cout << "======================================\n";
+        cout << "Escolha uma opcao: ";
+        cin >> opcao;
 
-    ht.insert(1, 100);
-    ht.insert(2, 100);
-    ht.insert(3, 50);
-    ht.insert(4, 200);
-    ht.insert(5, 150);
-    ht.insert(6, 100);
-    ht.insert(7, 150);
-    ht.insert(8, 200);
-    ht.insert(9, 250);
+        switch (opcao) {
+            case 1: {
+                int chave, valor;
+                cout << "Digite a chave: ";
+                cin >> chave;
+                cout << "Digite o valor: ";
+                cin >> valor;
+                ht.insert(chave, valor);
+                cout << "Elemento inserido com sucesso!\n";
+                break;
+            }
+            case 2: {
+                int chave;
+                cout << "Digite a chave a remover: ";
+                cin >> chave;
+                ht.remover(chave);
+                cout << "Elemento removido (se existia).\n";
+                break;
+            }
+            case 3: {
+                int chave, valor;
+                cout << "Digite a chave a buscar: ";
+                cin >> chave;
+                if (ht.buscar(chave, valor)) {
+                    cout << "Chave encontrada! Valor: " << valor << "\n";
+                } else {
+                    cout << "Chave nao encontrada.\n";
+                }
+                break;
+            }
+            case 4: {
+                ht.display();
+                break;
+            }
+            case 5: {
+                string nomeDot = "dotFiles/exemplo" + to_string(contadorVisualizacao) + ".dot";
+                string nomeSvg = "svgFiles/exemplo" + to_string(contadorVisualizacao) + ".svg";
+                ht.gerarDot(nomeDot);
+                
+                string comando = "dot -Tsvg " + nomeDot + " -o " + nomeSvg;
+                system(comando.c_str());
+                
+                cout << "Arquivos gerados:\n";
+                cout << "  - " << nomeDot << "\n";
+                cout << "  - " << nomeSvg << "\n";
+                contadorVisualizacao++;
+                break;
+            }
+            case 6:
+                cout << "Saindo...\n";
+                break;
+            default:
+                cout << "Opcao invalida!\n";
+        }
+    } while (opcao != 6);
 
-    ht.display(); // importante para visualizar estrutura
-
-    cout << "=== Remoção ===\n";
-
-    ht.remover(5);
-    ht.display();
-
-    /*
-    cout << "\n=== BUSCA ===\n";
-
-    int value;
-
-    if (ht.buscar(5, value))
-        cout << "Chave 5 encontrada com valor: " << value << endl;
-    else
-        cout << "Chave 5 nao encontrada\n";
-
-    if (ht.buscar(2, value))
-        cout << "Chave 2 encontrada com valor: " << value << endl;
-    else
-        cout << "Chave 2 nao encontrada\n";
-
-    cout << "\n=== REMOCAO ===\n";
-
-    ht.remover(5);
-    ht.remover(7);
-
-    ht.display();
-
-    cout << "\n=== BUSCA APOS REMOCAO ===\n";
-
-    if (ht.buscar(5, value))
-        cout << "Chave 5 encontrada com valor: " << value << endl;
-    else
-        cout << "Chave 5 nao encontrada\n";
-
-    cout << "\n=== INSERCAO APOS REMOCAO ===\n";
-
-    ht.insert(21, 210);
-    ht.insert(25, 250);
-
-    ht.display();
-
-    */
     return 0;
 }

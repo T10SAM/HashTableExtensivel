@@ -1,6 +1,7 @@
 #ifndef HASH_HPP
 #define HASH_HPP
 
+#include <string>
 #include "Bucket.hpp"
 
 class HashTableExtensivel {
@@ -24,6 +25,7 @@ public:
     void remover(int chave);
 
     void display();
+    void gerarDot(const std::string& nomeArquivo);
 };
 
 #endif
